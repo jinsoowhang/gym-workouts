@@ -43,7 +43,7 @@
     <form id="session-form" action="/sessions/{{ session.id }}/command" method="post" hx-post="/sessions/{{ session.id }}/command" hx-trigger="input delay:400ms, submit" hx-target="#save-status" hx-swap="innerHTML" hx-sync="this:queue all">
       <input type="hidden" id="revision" name="revision" value="{{ session.revision }}">
       <div class="session-layout"><div class="exercise-grid">
-      {% for group in groups %}
+      {% for group in (groups|sort(attribute='completed') if editable else groups) %}
         {% set collapsed = editable and (group.completed or not group.included) %}
         <section class="exercise-card" aria-label="{{ group.title }}" data-completed="{{ 'true' if editable and group.completed else 'false' }}" data-removed="{{ 'true' if editable and not group.included else 'false' }}">
           <header class="card-header"><div class="card-heading">{{ exercise_icon(group.title) }}<div><h2>{{ group.title }}</h2>{% if group.completed %}<span class="exercise-status">Completed</span>{% endif %}</div></div>

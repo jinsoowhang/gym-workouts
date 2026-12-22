@@ -93,8 +93,10 @@ Docker, persistent storage, and direct Google sign-in restricted to the approved
    removal, or use the exercise header's × to remove the exercise and minimize its card.
    **Undo** restores the exercise and expands its card. Select ✅ in an
    exercise header to save its current values, mark its included rows complete,
-   and minimize the card. Completed cards stay marked and minimized after reload;
-   use **Expand** to review or edit them. Removed rows stay removed.
+   and minimize the card. Completed exercises move to the bottom of the active
+   workout and stay there after reload. Use **Expand** to review them. Reopening
+   or adding a set returns the exercise to its place among unfinished exercises.
+   Removed rows stay removed.
 3. Use **Add set** if you do extra sets. Enter each Physical Therapy muscle/area
    in its own row; **Add area** creates another and ×/Undo controls each row.
    Add session notes as needed. New workouts reuse the latest therapy areas,

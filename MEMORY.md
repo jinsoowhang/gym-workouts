@@ -7,6 +7,10 @@ SQLite/DuckDB/dbt pipeline are implemented; hosted analytics remains future work
 
 ## Behavior and ownership
 
+- Active workouts display completed exercise cards below unfinished ones. The
+  draft template preserves routine order within each group. Reopening or adding
+  a set puts the exercise back among unfinished cards. Stored sets, history,
+  and exported notes keep their original order.
 - Numeric set rows use less vertical space while keeping 44 px input and button
   heights. Each row has a check beside × that saves completion and current edits.
   Completed draft rows collapse to a 45 px summary of saved weight and reps.
