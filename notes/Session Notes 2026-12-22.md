@@ -22,3 +22,17 @@ public health and login, authentication redirects, static assets, and database
 integrity. The deployed app rendered a completed card last, restored it on
 reopening, and kept history in routine order using an in-memory workout copy.
 No live workouts were submitted. Workout records matched the backup.
+
+## Weekly weight guidance
+
+Adjusted the check-in for a typical schedule of one A and one B workout each
+week. It suggests considering a small increase through day 13, maintaining on
+days 14–30, and considering lighter weights from day 31. The comparison still
+uses the last completed workout of the same routine. No weights change automatically.
+
+All 12 local guidance tests and 55 hosted candidate tests passed, along with
+Ruff and formatting. Deployed the service and template after backing up the
+previous image, files, and database. Verified both headings and descriptions
+in the running app using simulated gaps of 8, 13, 14, 30, and 31 days. Public
+health and login checks passed. SQLite integrity passed and workout records
+matched the backup.

@@ -79,9 +79,9 @@ class WorkoutService:
         )
         if days_since is None:
             level = "baseline"
-        elif days_since >= 14:
+        elif days_since > 30:
             level = "reduce"
-        elif days_since >= 7:
+        elif days_since >= 14:
             level = "maintain"
         else:
             level = "increase"

@@ -10,11 +10,12 @@ from gym_workouts.models import WorkoutSession
     ("days", "heading"),
     [
         (1, "Consider a small increase"),
-        (6, "Consider a small increase"),
-        (7, "Maintain your weights"),
-        (13, "Maintain your weights"),
-        (14, "Consider starting lighter"),
-        (30, "Consider starting lighter"),
+        (7, "Consider a small increase"),
+        (8, "Consider a small increase"),
+        (13, "Consider a small increase"),
+        (14, "Maintain your weights"),
+        (30, "Maintain your weights"),
+        (31, "Consider starting lighter"),
     ],
 )
 def test_check_in_weight_guidance_boundaries(client, configured, days, heading):
@@ -83,8 +84,8 @@ def test_resumed_draft_guidance_uses_current_day_without_changing_results(client
     started = client.post("/api/v1/sessions", json={"routine": "B"}).json()
     for today, heading in [
         ("2026-10-11", "Consider a small increase"),
-        ("2026-10-16", "Maintain your weights"),
-        ("2026-10-23", "Consider starting lighter"),
+        ("2026-10-23", "Maintain your weights"),
+        ("2026-11-09", "Consider starting lighter"),
     ]:
         client.app.state.service.today = lambda day=today: day
         response = client.get("/")

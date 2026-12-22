@@ -71,14 +71,14 @@ SQLite/DuckDB/dbt pipeline are implemented; hosted analytics remains future work
   files, public assets, completion rendering, HTTPS/authentication boundaries,
   SQLite integrity, and unchanged workout records were verified. The hosted
   Dashboard is preserved; rollback image, source, and database backups are private.
-- Draft Session check-in retains “Small steps. Steady progress.” and adds weight
-  guidance from the latest completed same-routine workout date: under 7 days
-  suggests considering a small increase if the last sets felt comfortable;
-  7–13 days suggests maintaining; 14+ suggests considering lighter weights.
+- Draft Session check-in compares the current date with the latest completed
+  workout of the same routine. As of 2026-12-22, the weekly A/B schedule uses
+  a small increase through day 13 if the last sets felt comfortable, maintaining
+  weights on days 14–30, and starting lighter from day 31.
   No same-routine history gets baseline guidance. It uses the current local day
   on reload, ignores unfinished/future/foreign history, and leaves saved weights,
   defaults, and revisions unchanged. Completed and finalizing views omit guidance.
-  Deployed on 2026-10-30 after 121 Python/browser tests and the full release
+  Originally deployed on 2026-10-30 after 121 Python/browser tests and the full release
   checks. Installed/public asset hashes, live-history rendering for A/B,
   HTTPS/authentication boundaries, and unchanged workout records were verified.
 - Up next lists each exercise in the selected routine, including core and physical
