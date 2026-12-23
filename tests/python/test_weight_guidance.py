@@ -9,13 +9,14 @@ from gym_workouts.models import WorkoutSession
 @pytest.mark.parametrize(
     ("days", "heading"),
     [
-        (1, "Consider a small increase"),
-        (7, "Consider a small increase"),
-        (8, "Consider a small increase"),
-        (13, "Consider a small increase"),
-        (14, "Maintain your weights"),
-        (30, "Maintain your weights"),
-        (31, "Consider starting lighter"),
+        (0, "Maintain your weights"),
+        (3, "Maintain your weights"),
+        (4, "Consider a small increase"),
+        (10, "Consider a small increase"),
+        (11, "Maintain your weights"),
+        (20, "Maintain your weights"),
+        (21, "Maintain your weights"),
+        (22, "Consider starting lighter"),
     ],
 )
 def test_check_in_weight_guidance_boundaries(client, configured, days, heading):
@@ -23,10 +24,14 @@ def test_check_in_weight_guidance_boundaries(client, configured, days, heading):
     today = date(2026, 10, 30)
     previous = (today - timedelta(days=days)).isoformat()
     client.app.state.service.today = lambda: today.isoformat()
-    with factory.begin() as db:
-        workout = db.scalar(select(WorkoutSession).where(WorkoutSession.routine == "B"))
-        workout.session_date = previous
     started = client.post("/api/v1/sessions", json={"routine": "B"}).json()
+    with factory.begin() as db:
+        workout = db.scalar(
+            select(WorkoutSession).where(
+                WorkoutSession.status == "completed", WorkoutSession.routine == "B"
+            )
+        )
+        workout.session_date = previous
     response = client.get(f"/workouts/{started['id']}")
     assert response.status_code == 200
     assert "Small steps.<br>Steady progress." in response.text
@@ -76,14 +81,15 @@ def test_check_in_ignores_unfinished_future_and_out_of_order_history(configured)
     guidance = service.weight_guidance("B")
     assert guidance["previous_date"] == "2026-10-09"
     assert guidance["days_since"] == 2
-    assert guidance["level"] == "increase"
+    assert guidance["level"] == "maintain"
 
 
 def test_resumed_draft_guidance_uses_current_day_without_changing_results(client, configured):
     _settings, _factory, service = configured
     started = client.post("/api/v1/sessions", json={"routine": "B"}).json()
     for today, heading in [
-        ("2026-10-11", "Consider a small increase"),
+        ("2026-10-11", "Maintain your weights"),
+        ("2026-10-13", "Consider a small increase"),
         ("2026-10-23", "Maintain your weights"),
         ("2026-11-09", "Consider starting lighter"),
     ]:

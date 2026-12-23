@@ -72,9 +72,9 @@ SQLite/DuckDB/dbt pipeline are implemented; hosted analytics remains future work
   SQLite integrity, and unchanged workout records were verified. The hosted
   Dashboard is preserved; rollback image, source, and database backups are private.
 - Draft Session check-in compares the current date with the latest completed
-  workout of the same routine. As of 2026-12-22, the weekly A/B schedule uses
-  a small increase through day 13 if the last sets felt comfortable, maintaining
-  weights on days 14–30, and starting lighter from day 31.
+  workout of the same routine. The 2026-12-23 rule suggests maintaining weights
+  on days 0–3 and 11–21, considering a small increase on days 4–10 if the last
+  sets felt comfortable, and considering starting lighter from day 22.
   No same-routine history gets baseline guidance. It uses the current local day
   on reload, ignores unfinished/future/foreign history, and leaves saved weights,
   defaults, and revisions unchanged. Completed and finalizing views omit guidance.

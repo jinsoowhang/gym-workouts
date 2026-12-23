@@ -228,9 +228,7 @@ def test_desktop_recording_autosave_removal_and_finish(configured, settle_delay)
                 page.get_by_role("button", name="Start workout", exact=False).click()
                 field = page.get_by_role("spinbutton", name="Deadlift set 1 weight in lb")
                 expect(field).to_have_value("47.5")
-                expect(page.locator(".weight-guidance")).to_contain_text(
-                    "Consider a small increase"
-                )
+                expect(page.locator(".weight-guidance")).to_contain_text("Maintain your weights")
                 expect(page.locator(".guidance-history")).to_contain_text("2 days ago")
                 # Swapped fields appear before HTMX attaches their form's event listeners.
                 expect(page.locator("#workout.htmx-settling")).to_have_count(0)
@@ -313,9 +311,7 @@ def test_desktop_recording_autosave_removal_and_finish(configured, settle_delay)
                 ).to_be_visible()
                 expect(page.locator("#workout.htmx-settling")).to_have_count(0)
                 expect(leg_card.locator(".exercise-body")).to_be_visible()
-                expect(page.locator(".weight-guidance")).to_contain_text(
-                    "Consider a small increase"
-                )
+                expect(page.locator(".weight-guidance")).to_contain_text("Maintain your weights")
                 expand.focus()
                 expand.press("Space")
                 expect(minimize).to_have_attribute("aria-expanded", "true")
