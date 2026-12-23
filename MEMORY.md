@@ -75,6 +75,9 @@ SQLite/DuckDB/dbt pipeline are implemented; hosted analytics remains future work
   workout of the same routine. The 2026-12-23 rule suggests maintaining weights
   on days 0–3 and 11–21, considering a small increase on days 4–10 if the last
   sets felt comfortable, and considering starting lighter from day 22.
+  The updated rule went live on 2026-12-23 after 56 tests against the hosted
+  release candidate. All eight cutoff cases rendered correctly in the running
+  container. Public health and sign-in checks and SQLite integrity passed.
   No same-routine history gets baseline guidance. It uses the current local day
   on reload, ignores unfinished/future/foreign history, and leaves saved weights,
   defaults, and revisions unchanged. Completed and finalizing views omit guidance.
